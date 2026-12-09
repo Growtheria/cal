@@ -1,0 +1,55 @@
+name: check-upstream
+
+# Weekly: if calrs has a newer stable release, open a PR bumping CALRS_VERSION.
+# Merging the PR triggers the build and the deploy.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare versions
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(cat CALRS_VERSION)
+          latest=$(gh api repos/olivierlambert/calrs/releases/latest --jq .tag_name | sed 's/^v//')
+          echo "current=$current latest=$latest"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          newest=$(printf '%s\n%s\n' "$current" "$latest" | sort -V | tail -1)
+          if [ "$latest" != "$current" ] && [ "$newest" = "$latest" ]; then
+            echo "update=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open PR
+        if: steps.v.outputs.update == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST: ${{ steps.v.outputs.latest }}
+        run: |
+          branch="update/calrs-$LATEST"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "PR branch already exists"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          echo "$LATEST" > CALRS_VERSION
+          git commit -am "Update calrs to $LATEST"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Update calrs to $LATEST" \
+            --body "New calrs release: https://github.com/olivierlambert/calrs/releases/tag/v$LATEST
+
+          Read the release notes (and https://cal.rs/docs/upgrading.html for major versions) before merging.
+          Merging builds the image and deploys it to cal.growtheria.com."

@@ -48,3 +48,9 @@ jobs:
             org.opencontainers.image.licenses=AGPL-3.0
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Deploy to Dokploy
+        if: github.ref == 'refs/heads/main'
+        env:
+          WEBHOOK: ${{ secrets.DOKPLOY_DEPLOY_WEBHOOK }}
+        run: curl -fsS -X POST "$WEBHOOK"
