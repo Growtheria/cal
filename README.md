@@ -11,9 +11,12 @@ This repository is the complete set of changes on top of upstream:
 - `.github/workflows/build.yml`: clones that upstream release, applies `patch.sh`,
   builds it with upstream's own Dockerfile and publishes `ghcr.io/growtheria/cal`
 
+Deploying the new image is done separately, on the server.
+
 ## Updating
 
-Change `CALRS_VERSION` and push. If an upstream change breaks a replacement,
+A weekly workflow opens a PR when calrs has a new release. Merge it (or change
+`CALRS_VERSION` and push) and the image is rebuilt. If an upstream change breaks a replacement,
 `patch.sh` stops with the pattern that no longer matches.
 
 ## License

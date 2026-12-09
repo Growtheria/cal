@@ -1,7 +1,7 @@
 name: check-upstream
 
 # Weekly: if calrs has a newer stable release, open a PR bumping CALRS_VERSION.
-# Merging the PR triggers the build and the deploy.
+# Merging the PR triggers the build; deploy is run on the server.
 on:
   schedule:
     - cron: "0 6 * * 1"
@@ -52,4 +52,4 @@ jobs:
             --body "New calrs release: https://github.com/olivierlambert/calrs/releases/tag/v$LATEST
 
           Read the release notes (and https://cal.rs/docs/upgrading.html for major versions) before merging.
-          Merging builds the image and deploys it to cal.growtheria.com."
+          Merging builds the image. Then deploy on the server."
