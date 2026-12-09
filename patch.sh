@@ -48,4 +48,11 @@ replace "s/^(email-signature = — )calrs\$/\$1${BRAND}/m" i18n/*/main.ftl
 #    code samples, URLs and CLI commands.
 replace "s/(?<![\\w\\/.<>\`-])calrs(?![\\w-])(?! (?:user|config|sync|source|booking|resource|event-type|calendar|serve)\\b)/${BRAND}/g" i18n/*/main.ftl
 
+# 7. No light flash between pages in dark mode. Cloudflare Rocket Loader defers
+#    every script, so the early theme script ran after the first paint;
+#    data-cfasync="false" makes Rocket Loader leave it alone. Same-site
+#    navigations also cross-fade where supported (View Transitions).
+replace 's|  <script>\n(  // Apply theme ASAP to avoid flash\.)|  <script data-cfasync="false">\n$1|' templates/base.html
+replace 's|(  <style>\n)(    \@font-face \{)|$1    \@media (prefers-reduced-motion: no-preference) { \@view-transition { navigation: auto; } }\n$2|' templates/base.html
+
 echo "patch.sh: done"
