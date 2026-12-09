@@ -1,0 +1,21 @@
+# cal
+
+Growtheria's scheduling page, built from [calrs](https://github.com/olivierlambert/calrs)
+by Olivier Lambert, licensed under AGPL-3.0.
+
+This repository is the complete set of changes on top of upstream:
+
+- `CALRS_VERSION`: the upstream release that is built
+- `patch.sh`: replaces the calrs branding with Growtheria's (page footers, titles,
+  sidebar, email footer and signature, UI text)
+- `.github/workflows/build.yml`: clones that upstream release, applies `patch.sh`,
+  builds it with upstream's own Dockerfile and publishes `ghcr.io/growtheria/cal`
+
+## Updating
+
+Change `CALRS_VERSION` and push. If an upstream change breaks a replacement,
+`patch.sh` stops with the pattern that no longer matches.
+
+## License
+
+AGPL-3.0, same as calrs. See `LICENSE`.
