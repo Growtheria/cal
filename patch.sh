@@ -74,6 +74,8 @@ replace "s#localStorage.removeItem\('calrs_theme'\);#localStorage.setItem('calrs
 # 9. Emails: Growtheria layout (theme/email.html: navy header and footer,
 #    white sheet) and brand colours instead of Tailwind's.
 TPL="$THEME/email.html" replace 'BEGIN { local $/; open my $f, "<", $ENV{TPL} or die; $t = <$f>; $t =~ s{\s+\z}{} } s|r##"<!DOCTYPE html>.*?</html>"##|r##"$t"##|s' src/email/render.rs
+#    Email buttons: website primary navy, destructive ones stay red.
+replace 's/(color: "#)(?:16a34a|3b82f6|6366f1|d97706)("\.to_string\(\))/${1}0c1a33$2/g' src/email/*.rs
 replace 's/#16a34a/#8da334/gi; s/#dc2626/#b9404f/gi; s/#(?:f59e0b|d97706)/#e2a83b/gi; s/#(?:3b82f6|6366f1)/#2a9ea3/gi; s/#(?:6b7280|4b5563|374151)/#4a5470/gi; s/#111827/#0c1a33/gi; s/#(?:e5e7eb|f0f0f3)/#d7dbe2/gi; s/#f8f9fa/#f4f5f7/gi; s/#9ca3af/#8a93a6/gi; s/border-radius:6px;font-weight:600;font-size:14px;/border-radius:10px;font-weight:600;font-size:15px;/g' src/email/*.rs
 
 echo "patch.sh: done"
