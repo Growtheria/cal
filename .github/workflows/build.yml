@@ -42,6 +42,7 @@ jobs:
           push: true
           tags: |
             ${{ steps.v.outputs.image }}:${{ steps.v.outputs.version }}
+            ${{ steps.v.outputs.image }}:${{ steps.v.outputs.version }}-${{ github.sha }}
             ${{ steps.v.outputs.image }}:latest
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}

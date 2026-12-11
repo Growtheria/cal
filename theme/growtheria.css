@@ -1,0 +1,341 @@
+/* Growtheria theme for calrs: same tokens as growtheria.com (growtheria-v3 src/app.css).
+   Loaded after base.html styles and /accent.css. Every page's own <style> comes later in
+   the document, so rules that must beat them are prefixed with :root (one class of
+   specificity more than upstream's plain class selectors).
+
+   light = the website's paper sheets (paper ground, white cards, ink text, navy buttons)
+   dark  = the website's navy hero  (navy ground, navy-800 cards, white text, paper buttons)
+   Default when the visitor never chose: dark, like the website. */
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(/fonts/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(/fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- tokens ---------- */
+html:root {
+  --g-navy-900: #0c1a33;
+  --g-navy-800: #12233f;
+  --g-navy-700: #24324f;
+  --g-paper: #f4f5f7;
+  --g-paper-line: #d7dbe2;
+  --g-ink: #0c1a33;
+  --g-ink-muted: #4a5470;
+  --g-text-soft: #d5d9e3;
+  --g-text-body: #b3b9c7;
+  --g-text-muted: #8a93a6;
+  --g-logo-blue: #0b4a78;
+  --g-teal: #2a9ea3;
+  --g-gold: #e2a83b;
+  --g-red: #b9404f;
+  --g-olive: #8da334;
+  --g-font: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --bg: var(--g-paper);
+  --surface: #ffffff;
+  --surface-hover: #eef0f4;
+  --text: var(--g-ink);
+  --text-secondary: var(--g-ink-muted);
+  --text-muted: #5d6680;
+  --border: var(--g-paper-line);
+  --border-hover: var(--g-text-muted);
+  --accent: var(--g-logo-blue);
+  --accent-hover: var(--g-navy-900);
+  --accent-subtle: rgba(42, 158, 163, 0.1);
+  --accent-border: rgba(42, 158, 163, 0.45);
+  --accent-muted: var(--g-text-muted);
+  --success: #667a1c;
+  --success-bg: rgba(141, 163, 52, 0.14);
+  --error-bg: rgba(185, 64, 79, 0.08);
+  --error-text: var(--g-red);
+  --warning: #9a6a12;
+  --shadow: 0 1px 2px rgba(12, 26, 51, 0.04);
+  --shadow-lg: 0 10px 30px rgba(12, 26, 51, 0.08);
+  --radius: 10px;
+  --radius-lg: 16px;
+
+  /* website buttons: navy on paper, paper on navy */
+  --g-btn-bg: var(--g-navy-900);
+  --g-btn-bg-hover: var(--g-navy-800);
+  --g-btn-text: #ffffff;
+  --g-label: var(--g-logo-blue);
+  --g-dot: var(--g-teal);
+}
+html.dark:root {
+  --bg: var(--g-navy-900);
+  --surface: var(--g-navy-800);
+  --surface-hover: #1a2d4d;
+  --text: #ffffff;
+  --text-secondary: var(--g-text-body);
+  --text-muted: var(--g-text-muted);
+  --border: var(--g-navy-700);
+  --border-hover: #3b4b6c;
+  --accent: var(--g-teal);
+  --accent-hover: #3cb7bc;
+  --accent-subtle: rgba(42, 158, 163, 0.14);
+  --accent-border: rgba(42, 158, 163, 0.5);
+  --accent-muted: var(--g-navy-700);
+  --success: var(--g-olive);
+  --success-bg: rgba(141, 163, 52, 0.16);
+  --error-bg: rgba(185, 64, 79, 0.16);
+  --error-text: #e8808c;
+  --warning: var(--g-gold);
+  --shadow: none;
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.3);
+
+  --g-btn-bg: var(--g-paper);
+  --g-btn-bg-hover: #ffffff;
+  --g-btn-text: var(--g-ink);
+  --g-label: var(--g-teal);
+  --g-dot: var(--g-gold);
+}
+
+/* ---------- ground + type ---------- */
+:root body {
+  font-family: var(--g-font);
+  font-size: 16px;
+}
+:root :is(h1, h2, h3, button, input, select, textarea) { font-family: inherit; }
+
+/* navy ground carries the website's two soft light blobs */
+html.dark body::before,
+html.dark body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+html.dark body::before {
+  width: 620px; height: 620px;
+  left: -180px; bottom: -260px;
+  background: var(--g-logo-blue);
+  opacity: 0.7;
+  filter: blur(130px);
+}
+html.dark body::after {
+  width: 380px; height: 380px;
+  right: -140px; top: -120px;
+  background: var(--g-teal);
+  opacity: 0.28;
+  filter: blur(150px);
+}
+html.dark body { isolation: isolate; }
+
+:root h1 {
+  font-weight: 300;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+  font-size: 1.85rem;
+}
+:root h1 b, :root h1 strong { font-weight: 700; }
+:root h2 { font-weight: 600; letter-spacing: -0.01em; }
+
+/* coloured full stop after headlines, the website's signature */
+:root .card > h1::after,
+:root .lp-name::after,
+:root .slots-info h1::after,
+:root .page-header h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.07em;
+  border-radius: 50%;
+  background: var(--g-dot);
+}
+
+:root :is(a, button, input, select, textarea, summary, .slot-btn, .slot-pill, .btn):focus-visible {
+  outline: 2px solid var(--g-teal);
+  outline-offset: 3px;
+}
+
+/* spaced capitals: website labels */
+:root .day-label,
+:root .sidebar-section-label,
+:root .slots-info-setting-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g-label);
+}
+
+/* ---------- cards ---------- */
+:root .card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+:root .subtitle { font-weight: 300; font-size: 1rem; }
+
+/* ---------- buttons ---------- */
+:root .btn {
+  background: var(--g-btn-bg);
+  color: var(--g-btn-text);
+  border-radius: 10px;
+  min-height: 54px;
+  padding: 0.75rem 1.75rem;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  box-shadow: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+:root .btn:hover { background: var(--g-btn-bg-hover); color: var(--g-btn-text); box-shadow: none; }
+:root .btn:active { transform: none; }
+:root .btn:disabled { background: var(--g-btn-bg); opacity: 0.55; }
+:root .btn-secondary, :root .btn.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-hover);
+}
+:root .btn-secondary:hover { background: var(--surface-hover); color: var(--text); }
+
+/* ---------- forms ---------- */
+html.dark select { background-color: var(--g-navy-900); color: #ffffff; border-color: var(--g-navy-700); }
+:root .form-group label { font-weight: 600; font-size: 0.875rem; }
+:root .form-group input,
+:root .form-group textarea,
+:root .form-group select {
+  border-radius: 10px;
+  border-color: var(--border-hover);
+  min-height: 48px;
+  font-size: 1rem;
+}
+:root .form-group textarea { min-height: 96px; }
+html.dark .form-group :is(input, textarea, select) { background: var(--g-navy-900); border-color: var(--g-navy-700); }
+:root .form-group :is(input, textarea, select):focus {
+  border-color: var(--g-teal);
+  box-shadow: 0 0 0 3px rgba(42, 158, 163, 0.18);
+}
+
+/* ---------- booking: slots ---------- */
+:root .slots-info h1 { font-weight: 300; font-size: 1.6rem; letter-spacing: -0.028em; line-height: 1.15; }
+:root .slot-btn,
+:root .slot-pill {
+  border-radius: 10px;
+  font-weight: 600;
+}
+:root .slot-btn:hover,
+:root .slot-pill:hover {
+  border-color: var(--g-teal);
+  color: var(--text);
+  background: var(--accent-subtle);
+  box-shadow: none;
+  transform: none;
+}
+:root .selected-summary {
+  border-radius: 10px;
+  border-color: var(--accent-border);
+}
+:root .check { background: var(--g-olive); }
+
+/* ---------- small pieces ---------- */
+:root .badge { font-weight: 600; letter-spacing: 0.02em; }
+:root .error { border-radius: 10px; border: 1px solid rgba(185, 64, 79, 0.3); }
+:root .back-link { font-weight: 600; }
+:root .back-link:hover { color: var(--g-teal); }
+
+/* theme switch: navy / teal */
+:root .theme-pill-track { background: var(--g-paper-line); }
+html.dark .theme-pill-track { background: var(--g-navy-700); }
+:root .theme-pill-sun { color: var(--g-gold); }
+:root .theme-pill-moon { color: var(--g-text-body); }
+html.dark .theme-pill-knob { background: var(--g-teal); }
+
+/* ---------- public landing pages (/u/…, /team/…) ---------- */
+:root body:has(.lp-top) { font-family: var(--g-font); }
+:root .lp-name { font-weight: 300; letter-spacing: -0.028em; }
+
+/* ---------- dashboard ---------- */
+html:root {
+  --f-ui: var(--g-font);
+  --r-control: 8px;
+  --r-float: 12px;
+}
+:root .dashboard-layout, :root .kbd-dialog, :root .toast-stack {
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+/* sidebar is the website header: always navy */
+:root .sidebar {
+  --text: #ffffff;
+  --ink: #ffffff;
+  --text-secondary: var(--g-text-body);
+  --text-muted: var(--g-text-muted);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --accent: var(--g-teal);
+  --accent-soft: rgba(42, 158, 163, 0.16);
+  --now: var(--g-teal);
+  --rule: var(--g-navy-700);
+  --border: var(--g-navy-700);
+  --bg: var(--g-navy-900);
+  --surface: var(--g-navy-800);
+  background: var(--g-navy-900);
+  color: #ffffff;
+  border-right-color: var(--g-navy-700);
+}
+:root .sidebar { --g-label: var(--g-text-muted); }
+:root .sidebar-brand, :root .sidebar-brand:hover { color: #ffffff; }
+:root .sidebar-brand-name {
+  text-transform: lowercase;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+:root .sidebar-brand img { width: 36px; height: 26px; }
+:root .sidebar-link.active { color: #ffffff; background: rgba(42, 158, 163, 0.18); }
+:root .sidebar-link.active .nav-ic { color: var(--g-teal); }
+:root .page-header h1 { font-size: 2rem; }
+
+/* dashboard buttons: website primary (navy on paper, paper on navy), softer corners */
+:root .ui-btn { font-weight: 600; }
+:root .ui-btn--primary,
+:root .ui-btn--primary:hover {
+  background: var(--g-btn-bg);
+  border-color: var(--g-btn-bg);
+  color: var(--g-btn-text);
+  opacity: 1;
+}
+:root .ui-btn--primary:hover { background: var(--g-btn-bg-hover); border-color: var(--g-btn-bg-hover); }
+:root .dashboard-layout .btn {
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  font-size: 15px;
+}
+/* overview "up next": Open Sans has no narrow width like Archivo, so the big time goes light */
+:root .hero-time { font-weight: 300; letter-spacing: -0.03em; }
+:root .hero-grid { gap: 1rem 1.75rem; }
+/* plain links in text */
+:root a:not([class]) { color: var(--accent); }
+:root a:not([class]):hover { color: var(--g-teal); }
+/* profile header = the website's navy hero, in light mode too */
+html:not(.dark) .lp-top {
+  --band: var(--g-navy-900);
+  --text: #ffffff;
+  --ink: #ffffff;
+  --text-secondary: var(--g-text-body);
+  --text-muted: var(--g-text-muted);
+  --border: var(--g-navy-700);
+  --surface: var(--g-navy-800);
+  --surface-hover: #1a2d4d;
+  --accent: var(--g-teal);
+  --g-dot: var(--g-gold);
+  color: #ffffff;
+}
+/* "You're booked!" already ends with punctuation */
+:root .check ~ h1::after { display: none; }
+:root .sidebar a:not([class]) { color: inherit; }

@@ -7,7 +7,10 @@ This repository is the complete set of changes on top of upstream:
 
 - `CALRS_VERSION`: the upstream release that is built
 - `patch.sh`: replaces the calrs branding with Growtheria's (page footers, titles,
-  sidebar, email footer and signature, UI text)
+  sidebar, email footer and signature, UI text) and applies the theme
+- `theme/`: the growtheria.com look: `growtheria.css` (one stylesheet over calrs' own,
+  same colours, type and buttons as the website), `email.html` (HTML email layout),
+  Open Sans (SIL OFL 1.1, `OFL-open-sans.txt`) and the logo
 - `.github/workflows/build.yml`: clones that upstream release, applies `patch.sh`,
   builds it with upstream's own Dockerfile and publishes `ghcr.io/growtheria/cal`
 
